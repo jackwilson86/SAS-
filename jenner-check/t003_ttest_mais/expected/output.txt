@@ -1,0 +1,256 @@
+                                                   The Jenner System             17:59 Wednesday, December 2, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        ACT.MAIS               Observations          14
+                          Member Type          DATA                   Variables             2
+                          Engine               PARQUET                Indexes               0
+                          Created              12/02/2026 17:59:26    Deleted Observations  0
+                          Last Modified        12/02/2026 17:59:26    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                          Filename           ././mais.parquet
+                                          Release Created    1.5.133
+                                          Host Created       LINUX
+                                          Inode Number       10645799
+                                          Access Permission  rw-r--r--
+                                          File Size (bytes)  1979
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                              #    Variable    Type    Len
+
+                                              2    Hauteur     Num       8
+                                              1    Verse       Char      8
+
+                                                   The Jenner System             17:59 Wednesday, December 2, 2026     2
+
+                                                The UNIVARIATE Procedure
+                                                   Variable:  Hauteur
+
+                                                        Moments
+
+                            N                          14    Sum Weights                 14
+                            Mean               24.5142857    Sum Observations         343.2
+                            Std Deviation      2.40091558    Variance             5.7643956
+                            Skewness           -0.1976824    Kurtosis            -1.1126131
+                            Uncorrected SS        8488.24    Corrected SS        74.9371429
+                            Coeff Variation    9.79394466    Std Error Mean      0.64167168
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     24.51429     Std Deviation            2.40092
+                                 Median   24.85000     Variance                 5.76440
+                                 Mode           .      Range                    7.50000
+                                                       Interquartile Range      3.50000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  38.20378    Pr > |t|    <.0001
+                                    Sign           M         7    Pr >= |M|   0.0001
+                                    Signed Rank    S      52.5    Pr >= |S|   0.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.957758    Pr < W       0.6860
+                              Kolmogorov-Smirnov    D     0.118792    Pr > D      >0.1500
+                              Cramer-von Mises      W-Sq  0.033495    Pr > W-Sq   >0.2500
+                              Anderson-Darling      A-Sq  0.220670    Pr > A-Sq   >0.2500
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max       28.00
+                                                99%            28.00
+                                                95%            28.00
+                                                90%            27.50
+                                                75% Q3         26.40
+                                                50% Median     24.85
+                                                25% Q1         22.90
+                                                10%            21.10
+                                                5%             20.50
+                                                1%             20.50
+                                                0% Min         20.50
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                             20.5         5      26.2        13
+                                             21.1         1      26.4        10
+                                             22.0         3      27.1         9
+                                             22.9         6      27.5        14
+                                             23.1         7      28.0        12
+
+                                                   The Jenner System             17:59 Wednesday, December 2, 2026     3
+
+                        Verse=A
+
+                                                The UNIVARIATE Procedure
+                                                   Variable:  Hauteur
+
+                                                        Moments
+
+                            N                           7    Sum Weights                  7
+                            Mean               22.5428571    Sum Observations         157.8
+                            Std Deviation      1.46157124    Variance            2.13619048
+                            Skewness           0.04921447    Kurtosis              -0.44574
+                            Uncorrected SS        3570.08    Corrected SS        12.8171429
+                            Coeff Variation    6.48352259    Std Error Mean        0.552422
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     22.54286     Std Deviation            1.46157
+                                 Median   22.90000     Variance                 2.13619
+                                 Mode           .      Range                    4.30000
+                                                       Interquartile Range      2.30000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  40.80731    Pr > |t|    <.0001
+                                    Sign           M       3.5    Pr >= |M|   0.0156
+                                    Signed Rank    S        14    Pr >= |S|   0.0156
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max        24.8
+                                                99%             24.8
+                                                95%             24.8
+                                                90%             24.8
+                                                75% Q3          23.4
+                                                50% Median      22.9
+                                                25% Q1          21.1
+                                                10%             20.5
+                                                5%              20.5
+                                                1%              20.5
+                                                0% Min          20.5
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                             20.5         5      22.0         3
+                                             21.1         1      22.9         6
+                                             22.0         3      23.1         7
+                                             22.9         6      23.4         2
+                                             23.1         7      24.8         4
+
+
+                        Verse=B
+
+                                                The UNIVARIATE Procedure
+                                                   Variable:  Hauteur
+
+                                                        Moments
+
+                            N                           7    Sum Weights                  7
+                            Mean               26.4857143    Sum Observations         185.4
+                            Std Deviation      1.13347338    Variance             1.2847619
+                            Skewness           -0.1491116    Kurtosis            -1.2256248
+                            Uncorrected SS        4918.16    Corrected SS        7.70857143
+                            Coeff Variation    4.27956508    Std Error Mean      0.42841267
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     26.48571     Std Deviation            1.13347
+                                 Median   26.40000     Variance                 1.28476
+                                 Mode           .      Range                    3.10000
+                                                       Interquartile Range      2.20000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t   61.8229    Pr > |t|    <.0001
+                                    Sign           M       3.5    Pr >= |M|   0.0156
+                                    Signed Rank    S        14    Pr >= |S|   0.0156
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max        28.0
+                                                99%             28.0
+                                                95%             28.0
+                                                90%             28.0
+                                                75% Q3          27.5
+                                                50% Median      26.4
+                                                25% Q1          25.3
+                                                10%             24.9
+                                                5%              24.9
+                                                1%              24.9
+                                                0% Min          24.9
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                             24.9         4      26.2         6
+                                             25.3         1      26.4         3
+                                             26.2         6      27.1         2
+                                             26.4         3      27.5         7
+                                             27.1         2      28.0         5
+
+                                                   The Jenner System             17:59 Wednesday, December 2, 2026     4
+
+                                                  The TTEST Procedure
+                                                   Variable:  Hauteur
+
+                 Verse       Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 A                                 7   22.5429    1.4616    0.5524   20.5000   24.8000
+                 B                                 7   26.4857    1.1335    0.4284   24.9000   28.0000
+                 Diff (1-2)  Pooled                    -3.9429    1.3079    0.6991                    
+                 Diff (1-2)  Satterthwaite             -3.9429              0.6991                    
+
+                                                         95% CL Mean                  95% CL Std Dev
+                 Verse       Method             Mean     Lower     Upper   Std Dev     Lower     Upper
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 A                           22.5429   21.1911   23.8946    1.4616    0.9418    3.2185
+                 B                           26.4857   25.4374   27.5340    1.1335    0.7304    2.4960
+                 Diff (1-2)  Pooled          -3.9429   -5.4660   -2.4197    1.3079    0.9378    2.1589
+                 Diff (1-2)  Satterthwaite   -3.9429   -5.4765   -2.4092                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            12     -5.64    0.0001
+                                 Satterthwaite  Unequal        11.3     -5.64    0.0001
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F         6         6      1.66    0.5523
+

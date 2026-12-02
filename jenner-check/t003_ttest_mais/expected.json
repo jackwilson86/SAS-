@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-02T17:59:41.077882Z",
+  "_captured_run_id": "r_6b30a7cdd99c491cb706dd5407e2f994",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set ACT.MAIS has 14 observations and 2 variables.",
+    "NOTE: PROC CONTENTS data=ACT.MAIS",
+    "NOTE: PROC UNIVARIATE",
+    "NOTE: PROC TTEST data=ACT.MAIS"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_ttest_mais",
+  "source_file": "TTest.sas",
+  "source_blob_sha": "d20dba3ed6f89d8bd40d47eaddd2b26432575e4a",
+  "source_commit": "eb1c8176c9adaccb482a1fe853c2b8dd348b22c8",
+  "notes": "TTest.sas univariate/ttest on Hauteur by Verse; xls import replaced by inline 14-row table"
+}

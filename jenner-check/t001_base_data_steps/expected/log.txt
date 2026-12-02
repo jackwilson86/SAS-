@@ -1,0 +1,227 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname ma_bibli ".";
+NOTE: Library MA_BIBLI assigned path=..
+5          data ma_bibli.donnees;
+6          length prenom $16 profession $16;
+7          input prenom $ profession $ age montant_pret;
+8          cards;
+16         ;
+17         run;
+NOTE: DATA MA_BIBLI.DONNEES
+
+NOTE: Processing inline DATALINES (7 lines)
+
+NOTE: The data set MA_BIBLI.DONNEES has 7 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+18
+19         * Etape DATA KEEP;
+20
+21         data E_1 ;
+22         set ma_bibli.donnees;
+23         keep prenom montant_pret;
+24         run;
+NOTE: DATA WORK.E_1
+
+
+NOTE: There were 7 observations read from the data set MA_BIBLI.DONNEES.
+NOTE: The data set WORK.E_1 has 7 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+25
+26         *Etape DATA DROP;
+27
+28         data E_2;
+29         set ma_bibli.donnees;
+30         drop age;
+31         run;
+NOTE: DATA WORK.E_2
+
+
+NOTE: There were 7 observations read from the data set MA_BIBLI.DONNEES.
+NOTE: The data set WORK.E_2 has 7 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+32
+33         *Etape DATA RENAME 3;
+34
+35         data E_3;
+36         set ma_bibli.donnees;
+37         rename profession = emploi;
+38         run;
+NOTE: DATA WORK.E_3
+
+
+NOTE: There were 7 observations read from the data set MA_BIBLI.DONNEES.
+NOTE: The data set WORK.E_3 has 7 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+39         * Etape DATA WHERE;
+40         data E_4;
+41         set ma_bibli.donnees;
+42         where montant_pret > 150000;
+43         run;
+NOTE: DATA WORK.E_4
+
+
+NOTE: There were 3 observations read from the data set MA_BIBLI.DONNEES.
+      WHERE montant_pret>150000;
+NOTE: The data set WORK.E_4 has 3 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+44         data E_5;
+45         set ma_bibli.donnees;
+46         where profession = "CADRE" or profession = "ENSEIGNANT";
+47         run;
+NOTE: DATA WORK.E_5
+
+
+NOTE: There were 2 observations read from the data set MA_BIBLI.DONNEES.
+      WHERE profession in ('CADRE', 'ENSEIGNANT');
+NOTE: The data set WORK.E_5 has 2 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+48         * Ou;
+49
+50         data E_5;
+51         set ma_bibli.donnees;
+52         where profession in ("CADRE" ,"ENSEIGNANT");
+53         run;
+NOTE: DATA WORK.E_5
+
+
+NOTE: There were 2 observations read from the data set MA_BIBLI.DONNEES.
+      WHERE profession in ('CADRE', 'ENSEIGNANT');
+NOTE: The data set WORK.E_5 has 2 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+54         * Etape DATA IF & THEN;
+55         data E_6;
+56         set ma_bibli.donnees;
+57         if montant_pret < 150000;
+58         run;
+NOTE: DATA WORK.E_6
+
+
+NOTE: There were 7 observations read from the data set MA_BIBLI.DONNEES.
+NOTE: The data set WORK.E_6 has 4 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+59         * Etape DATA DO ... END & ELSE DO ... END;
+60         data E_7;
+61         set ma_bibli.donnees;
+62         if age > 30 then prime = 50;
+63         else prime = 100;
+64         run;
+NOTE: DATA WORK.E_7
+
+
+NOTE: There were 7 observations read from the data set MA_BIBLI.DONNEES.
+NOTE: The data set WORK.E_7 has 7 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+65         * Etape DATA DELETE;
+66         data E_8;
+67         set E_7;
+68         if prime  = 50 then delete;
+69         run;
+NOTE: DATA WORK.E_8
+
+
+NOTE: There were 7 observations read from the data set WORK.E_7.
+NOTE: The data set WORK.E_8 has 3 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+70         data E_9;
+71         set ma_bibli.donnees;
+72         length info_fumeur $18;
+73         if age <= 35 then do;
+74           prime = 100;
+75           reduction = 0.5 ;
+76           info_fumeur ="Fumeur";
+77         end;         * Exemple de l'utilité de la longeur des caracteres;
+78         else do;
+79           prime = 200;
+80           reduction = 0.1 ;
+81           info_fumeur = "Non Fumeur";
+82         end;
+83         run;
+NOTE: DATA WORK.E_9
+
+
+NOTE: There were 7 observations read from the data set MA_BIBLI.DONNEES.
+NOTE: The data set WORK.E_9 has 7 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+84
+85         *CONCATENATION DE TABLES;
+86
+87         data E_10;
+88         set E_4 E_6;
+89         run;
+NOTE: DATA WORK.E_10
+
+
+NOTE: There were 3 observations read from the data set WORK.E_4.
+NOTE: There were 4 observations read from the data set WORK.E_6.
+NOTE: The data set WORK.E_10 has 7 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+90
+91         * FORMAT ;
+92
+93         data E_11;
+94         set ma_bibli.donnees;
+95         montant_pret_2 = montant_pret/3;
+96         run;
+NOTE: DATA WORK.E_11
+
+
+NOTE: There were 7 observations read from the data set MA_BIBLI.DONNEES.
+NOTE: The data set WORK.E_11 has 7 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+97         data E_11_bis;
+98         set E_11;
+99         format montant_pret_2 NUMX8.2 ;
+100        montant_pret_2 = montant_pret/3;
+101        run;
+NOTE: DATA WORK.E_11_BIS
+
+
+NOTE: There were 7 observations read from the data set WORK.E_11.
+NOTE: The data set WORK.E_11_BIS has 7 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+102
+103        *DATE;
+104
+105        data E_12;
+106        set ma_bibli.donnees;
+107        date = 1000;
+108        run;
+NOTE: DATA WORK.E_12
+
+
+NOTE: There were 7 observations read from the data set MA_BIBLI.DONNEES.
+NOTE: The data set WORK.E_12 has 7 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

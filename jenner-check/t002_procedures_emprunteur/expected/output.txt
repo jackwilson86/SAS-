@@ -1,0 +1,82 @@
+                                                   The Jenner System             17:59 Wednesday, December 2, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                      Data Set Name        MA_BIBLI.DONNEES_EMPRUNTEUR    Observations          7
+                      Member Type          DATA                           Variables             11
+                      Engine               PARQUET                        Indexes               0
+                      Created              12/02/2026 17:59:25            Deleted Observations  0
+                      Last Modified        12/02/2026 17:59:25            Compressed            NO
+                      Protection                                          Sorted                NO
+                      Data Set Type
+                      Label
+                      Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                   Filename           ././donnees_emprunteur.parquet
+                                   Release Created    1.5.133
+                                   Host Created       LINUX
+                                   Inode Number       10645804
+                                   Access Permission  rw-r--r--
+                                   File Size (bytes)  8336
+
+
+                                       Alphabetic List of Variables and Attributes
+
+                                      #    Variable          Type    Len    Format
+
+                                      3    Date_naissance    Num       8    DATE9.
+                                      6    Date_ouverture    Num       8    DATE9.
+                                     10    Duree_ini_mois    Num       8
+                                      5    Fumeur            Char      3
+                                      9    Mensualite        Num       8
+                                      7    Montant_pret      Num       8
+                                      2    Numero_assure     Num       8
+                                      1    Numero_contrat    Num       8    NUMX25.
+                                      4    Profession        Char     12
+                                     11    Quotite           Num       8
+                                      8    Taux_pret         Num       8
+
+                                                   The Jenner System             17:59 Wednesday, December 2, 2026     2
+
+                                                  The MEANS Procedure
+
+                                           Analysis Variable : Montant_pret
+
+                        N              Mean          Std Dev          Minimum           Maximum
+                        -----------------------------------------------------------------------
+                        7    115000.0000000    74498.3221288    50000.0000000    250000.0000000
+                        -----------------------------------------------------------------------
+
+                                                   The Jenner System             17:59 Wednesday, December 2, 2026     3
+
+                                                  The MEANS Procedure
+
+                                            Analysis Variable : Montant_pret
+
+                                N
+           duree_ini_annee    Obs    N              Mean          Std Dev           Minimum           Maximum
+           --------------------------------------------------------------------------------------------------
+                        10      3    3     60000.0000000     8660.2540378     50000.0000000     65000.0000000
+
+                        11      1    1     75000.0000000                .     75000.0000000     75000.0000000
+
+                        15      1    1    120000.0000000                .    120000.0000000    120000.0000000
+
+                        20      2    2    215000.0000000    49497.4746831    180000.0000000    250000.0000000
+           --------------------------------------------------------------------------------------------------
+
+                                                   The Jenner System             17:59 Wednesday, December 2, 2026     4
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Profession    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            CADRE                3       42.86             3        42.86
+                            EMPLOYE              1       14.29             4        57.14
+                            ENSEIGNANT           1       14.29             5        71.43
+                            MEDECIN              1       14.29             6        85.71
+                            OUVRIER              1       14.29             7       100.00

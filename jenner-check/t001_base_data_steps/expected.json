@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-02T17:59:41.114921Z",
+  "_captured_run_id": "r_30b2c1e3401e4dd7841cc53f557f244f",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set MA_BIBLI.DONNEES has 7 observations and 4 variables.",
+    "NOTE: The data set WORK.E_1 has 7 observations and 2 variables.",
+    "NOTE: The data set WORK.E_2 has 7 observations and 3 variables.",
+    "NOTE: The data set WORK.E_3 has 7 observations and 4 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,182 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Lien de la biliothèque ma_bibli */
+5
+6          libname ma_bibli ".";
+NOTE: Library MA_BIBLI assigned path=..
+7
+8
+9          /* Donnees_emprunteur.xlsx is not bundled: a small inline table with the same columns stands in */
+10         data ma_bibli.donnees_emprunteur;
+11         input Numero_contrat Numero_assure Date_naissance :date9. Profession :$12. Fumeur :$3. Date_ouverture :date9. Montant_pret Taux_pret Mensualite Duree_ini_mois Quotite;
+12         format Date_naissance Date_ouverture date9.;
+13         datalines;
+21         ;
+22         run;
+NOTE: DATA MA_BIBLI.DONNEES_EMPRUNTEUR
+
+NOTE: Processing inline DATALINES (7 lines)
+
+NOTE: The data set MA_BIBLI.DONNEES_EMPRUNTEUR has 7 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+23
+24         /* A cause d'un problème d'importation, des colonnes se sont ajoutées */
+25         /* On conserve uniquement les variables d'origine avec un keep */
+26
+27         data ma_bibli.donnees_emprunteur;
+28         set ma_bibli.donnees_emprunteur;
+29         keep Numero_contrat	Numero_assure Date_naissance Profession Fumeur Date_ouverture Montant_pret Taux_pret Mensualite Duree_ini_mois Quotite;
+30         run;
+NOTE: DATA MA_BIBLI.DONNEES_EMPRUNTEUR
+
+
+NOTE: There were 7 observations read from the data set MA_BIBLI.DONNEES_EMPRUNTEUR.
+NOTE: The data set MA_BIBLI.DONNEES_EMPRUNTEUR has 7 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+31
+32
+33         /* On change le format de la variable numero_contrat pour que l'affichage ne soit pas
+34         en écriture scientifique */
+35
+36         data ma_bibli.donnees_emprunteur;
+37         set ma_bibli.donnees_emprunteur;
+38         format numero_contrat numx25.;
+39         run;
+NOTE: DATA MA_BIBLI.DONNEES_EMPRUNTEUR
+
+
+NOTE: There were 7 observations read from the data set MA_BIBLI.DONNEES_EMPRUNTEUR.
+NOTE: The data set MA_BIBLI.DONNEES_EMPRUNTEUR has 7 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+40
+41
+42         /* Réaliser une PROC CONTENTS sur la table Donnees_emprunteur */
+43
+44         proc contents data=ma_bibli.donnees_emprunteur;
+45         run;
+NOTE: PROC CONTENTS data=MA_BIBLI.DONNEES_EMPRUNTEUR
+
+46
+47
+48         /* exercice 1 */
+49
+50         proc sort data=ma_bibli.donnees_emprunteur out=ex_1;
+51         by montant_pret;
+52         run;
+NOTE: PROC SORT data=MA_BIBLI.DONNEES_EMPRUNTEUR
+
+NOTE: There were 7 observations read from the data set MA_BIBLI.DONNEES_EMPRUNTEUR.
+NOTE: The data set WORK.EX_1 has 7 observations and 11 variables.
+NOTE: PROC SORT statement used.
+53
+54
+55         /* exercice 2 */
+56
+57         proc sort data=ma_bibli.donnees_emprunteur out=ex_2;
+58         by descending profession descending mensualite;
+59         run;
+NOTE: PROC SORT data=MA_BIBLI.DONNEES_EMPRUNTEUR
+
+NOTE: There were 7 observations read from the data set MA_BIBLI.DONNEES_EMPRUNTEUR.
+NOTE: The data set WORK.EX_2 has 7 observations and 11 variables.
+NOTE: PROC SORT statement used.
+60
+61
+62         /* exercice 3 */
+63
+64         proc sort data=ma_bibli.donnees_emprunteur out=ex_3;
+65         by numero_contrat;
+66         run;
+NOTE: PROC SORT data=MA_BIBLI.DONNEES_EMPRUNTEUR
+
+NOTE: There were 7 observations read from the data set MA_BIBLI.DONNEES_EMPRUNTEUR.
+NOTE: The data set WORK.EX_3 has 7 observations and 11 variables.
+NOTE: PROC SORT statement used.
+67
+68         data ex_3;
+69         set ex_3;
+70         by numero_contrat;
+71         if first.numero_contrat then compteur=1;
+72         else compteur=0;
+73         run;
+NOTE: DATA WORK.EX_3
+
+
+NOTE: There were 7 observations read from the data set WORK.EX_3.
+NOTE: The data set WORK.EX_3 has 7 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+74
+75         data ex_3;
+76         set ex_3;
+77         keep numero_contrat compteur;
+78         run;
+NOTE: DATA WORK.EX_3
+
+
+NOTE: There were 7 observations read from the data set WORK.EX_3.
+NOTE: The data set WORK.EX_3 has 7 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+79
+80
+81         /* exercice 4 */
+82
+83         proc means data=ma_bibli.donnees_emprunteur;
+84         var montant_pret;
+85         output out=ex_4;
+86         run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.EX_4 has 5 observations and 4 variables.
+NOTE: PROC MEANS statement used.
+87
+88         /* exercice 4 bis */
+89
+90         data ex_4_bis;
+91         set ma_bibli.donnees_emprunteur;
+92         duree_ini_annee=ceil(duree_ini_mois/12);
+93         run;
+NOTE: DATA WORK.EX_4_BIS
+
+
+NOTE: There were 7 observations read from the data set MA_BIBLI.DONNEES_EMPRUNTEUR.
+NOTE: The data set WORK.EX_4_BIS has 7 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+94
+95         proc means data=ex_4_bis;
+96         class duree_ini_annee;
+97         var montant_pret;
+98         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+99
+100
+101        /* exercice 5 */
+102
+103        /* Avec écriture dans RESULTATS */
+104        proc freq data=ma_bibli.donnees_emprunteur;
+105        table profession;
+106        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+107
+108        /* Sans écriture dans RESULTATS et stockage dans une table */
+109        proc freq data=ma_bibli.donnees_emprunteur noprint;
+110        table profession * fumeur / out=ex_5;
+111        run;
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.EX_5 has 6 observations and 4 variables.
+NOTE: PROC FREQ statement used.
+112

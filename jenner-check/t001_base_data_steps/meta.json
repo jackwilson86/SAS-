@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_base_data_steps",
+  "source_file": "Base.sas",
+  "source_blob_sha": "f085b4de343be24d5e7cb2a180ba07c49ca351be",
+  "source_commit": "eb1c8176c9adaccb482a1fe853c2b8dd348b22c8",
+  "notes": "Base.sas DATA step exercises (keep/drop/rename/where/if/do/concat/format); libname redirected to current dir; final two steps (ex_12_bis) omitted"
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_procedures_emprunteur",
+  "source_file": "PROCEDURES_PROC.sas",
+  "source_blob_sha": "a23e56467df84ea866bec1bb5523b2d4d3a82eef",
+  "source_commit": "eb1c8176c9adaccb482a1fe853c2b8dd348b22c8",
+  "notes": "PROCEDURES_PROC.sas sort/means/freq exercises; xlsx import replaced by inline 6-row table with same columns; export steps omitted"
+}

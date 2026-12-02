@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-02T17:59:41.098714Z",
+  "_captured_run_id": "r_6cd3048958eb42dea9d8575b71e8e59b",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set MA_BIBLI.DONNEES_EMPRUNTEUR has 7 observations and 11 variables.",
+    "NOTE: PROC CONTENTS data=MA_BIBLI.DONNEES_EMPRUNTEUR",
+    "NOTE: PROC SORT data=MA_BIBLI.DONNEES_EMPRUNTEUR",
+    "NOTE: The data set WORK.EX_1 has 7 observations and 11 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
